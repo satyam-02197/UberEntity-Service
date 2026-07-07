@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Entity
 @Getter
@@ -11,14 +12,19 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+//@Table(indexes = {
+//        @Index(columnList = "driver_id")
+//})
 public class Booking extends BaseModel{
 
     @Enumerated(value = EnumType.STRING)
     private BookingStatus bookingStatus;
 
-    private LocalDateTime startTime;
+    @Temporal(value = TemporalType.TIMESTAMP)
+    private Date startTime;
 
-    private LocalDateTime endTime;
+    @Temporal(value = TemporalType.TIMESTAMP)
+    private Date endTime;
 
     private Long totalDistance;
 
@@ -27,5 +33,11 @@ public class Booking extends BaseModel{
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Passenger passenger;
+
+    @OneToOne
+    private ExactLocation startLocation;
+
+    @OneToOne
+    private ExactLocation endLocation;
 
 }
