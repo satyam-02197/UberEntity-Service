@@ -1,18 +1,16 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.1.0'
-    id 'io.spring.dependency-management' version '1.1.7'
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.4'
     id 'maven-publish'
 }
 
-group = 'org.example'
-version = '0.0.1-SNAPSHOT'
+group = 'com.example'
+version = '0.0.2-SNAPSHOT'
 description = 'UberEntityService'
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
+    sourceCompatibility = '17'
 }
 
 publishing {
@@ -21,16 +19,15 @@ publishing {
             from components.java
         }
     }
-
-    repositories {
-        maven {
-            url = uri('D:\\UberSpringProject\\UberEntityService')
-        }
-    }
 }
 
 tasks.withType(org.gradle.api.publish.tasks.GenerateModuleMetadata).configureEach {
     suppressedValidationErrors.add('dependencies-without-versions')
+}
+
+tasks.named('jar') {
+    exclude 'application.properties'
+    exclude 'db/migration/**'
 }
 
 repositories {
@@ -39,16 +36,17 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.flywaydb:flyway-core'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.flywaydb:flyway-mysql'
+    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client:4.1.1'
     compileOnly 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     runtimeOnly 'com.mysql:mysql-connector-j'
     annotationProcessor 'org.projectlombok:lombok'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
-    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-    testImplementation 'org.springframework.boot:spring-boot-starter-flyway-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testCompileOnly 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
